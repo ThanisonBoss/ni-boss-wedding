@@ -171,8 +171,8 @@ h2{font-size:clamp(20px,5vw,28px);font-weight:500;margin:0;letter-spacing:.3em;t
 .sub{font-style:italic;margin:4px 0 0;color:var(--soft)}
 #schedule{overflow-x:clip}
 .tline{position:relative;max-width:520px;margin:44px auto 0;text-align:left}
-.tline .track,.tline .fill{position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--line)}
-.tline .fill{width:2px;margin-left:-.5px;background:var(--sage);height:0}
+.tline .track,.tline .fill{position:absolute;left:50%;transform:translateX(-50%);top:0;width:1px;height:100%;background:var(--line)}
+.tline .fill{width:2px;background:var(--sage);height:0}
 .ev{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:220px;position:relative}
 .ev img,.ev .tx{opacity:0;transition:opacity .7s .15s,transform .9s .15s cubic-bezier(.2,1.2,.4,1)}
 .ev.on img,.ev.on .tx{opacity:1;transform:none!important}
@@ -184,10 +184,10 @@ h2{font-size:clamp(20px,5vw,28px);font-weight:500;margin:0;letter-spacing:.3em;t
 .ev.cur time{color:var(--sage-d)}
 .ev strong{display:block;font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:15px;line-height:1.4;margin-top:4px}
 .ev em{font-size:15px;color:var(--soft)}
-.cp{position:absolute;left:50%;top:50%;width:0;height:0;z-index:2}
-.cp::before{content:"";position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:all .45s cubic-bezier(.3,1.6,.5,1)}
+.cp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;z-index:2}
+.cp::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:all .45s cubic-bezier(.3,1.6,.5,1)}
 .on .cp::before{background:var(--sage);border-color:var(--sage);transform:scale(1.4)}
-.cp i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;border:1.5px solid var(--sage);opacity:0}
+.cp i{position:absolute;inset:1px;border-radius:50%;border:1.5px solid var(--sage);opacity:0}
 .on .cp i{animation:rip 1.2s ease-out}
 .on .cp i+i{animation-delay:.28s}
 @keyframes rip{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(5.5)}}
