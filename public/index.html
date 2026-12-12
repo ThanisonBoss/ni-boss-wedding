@@ -239,34 +239,60 @@ h2{font-size:clamp(20px,5vw,28px);font-weight:500;margin:0;letter-spacing:.3em;t
 #rsvp .script{font-size:clamp(70px,16vw,104px);line-height:1;margin:0}
 form{max-width:480px;margin:26px auto 0;text-align:left;display:grid;gap:16px}
 label{display:grid;gap:6px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
-input,select,textarea{font:17px/1.4 "Cormorant Garamond","Noto Serif Thai",serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-offset:1px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label{text-transform:none;letter-spacing:0;font-size:17px;display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:all .3s;text-align:center;padding:6px}
-.seg input:checked+span{color:#fff}
-.seg label:has(input:checked){background:var(--sage);border-color:var(--sage);color:#fff}
-.seg label:has(input:focus-visible){outline:2px solid var(--sage-d);outline-offset:2px}
-form .btn{justify-content:center;width:100%;min-height:52px}
+input{font:17px/1.4 "Cormorant Garamond","Noto Serif Thai",serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input:focus{outline:2px solid var(--sage);outline-offset:1px}
+form .btn:disabled{opacity:.65;cursor:wait}
+#rsvp-error{color:#914433;text-align:center}
+form[hidden]{display:none}
+.party{display:grid;gap:10px;border-block:1px solid var(--line);padding:14px 0}
+.party-hint{margin:0;text-align:center;font-size:17px;color:var(--soft)}
+.party-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.party-row label{letter-spacing:.06em;gap:0}
+.party-row .th{letter-spacing:0}
+.counter{display:grid;grid-template-columns:44px 54px 44px;align-items:center;background:white;border:1px solid var(--line);border-radius:24px}
+.counter button{border:0;background:transparent;color:var(--sage-d);font:24px serif;height:44px;cursor:pointer;border-radius:50%}
+.counter button:disabled{opacity:.3;cursor:default}
+.counter input{appearance:textfield;padding:0;min-height:40px;border:none;text-align:center;font-size:22px}
+.counter input::-webkit-inner-spin-button,.counter input::-webkit-outer-spin-button{appearance:none}
+.party output{text-align:center;color:var(--sage-d);font-size:16px}
+form .btn{letter-spacing:.06em;line-height:1.5;justify-content:center;width:100%;min-height:52px}
 .done{max-width:480px;margin:26px auto 0;padding:26px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;animation:up .7s both}
-.done pre{white-space:pre-wrap;text-align:left;font:16px/1.55 "Cormorant Garamond","Noto Serif Thai",serif;background:var(--bg);border-radius:12px;padding:14px;margin:14px 0}
 .note{font-size:14px;color:var(--soft);margin-top:12px}
 </style>
 <section id="rsvp">
   <div class="wrap">
     <div class="rule rev"><p class="script">RSVP</p></div>
-    <p class="sub rev">Kindly let us know if you can join us<br><span class="th">รบกวนตอบรับการร่วมงานด้วยนะคะ</span></p>
-    <form id="f" class="rev" novalidate>
-      <label>Your name · ชื่อ<input id="fn" autocomplete="name" required placeholder="e.g. Ploy Srisuk"></label>
-      <div class="seg" role="radiogroup" aria-label="Attendance">
-        <label><input type="radio" name="att" value="yes" checked><span>Joyfully attend<br><small class="th" style="color:inherit">ยินดีร่วมงาน</small></span></label>
-        <label><input type="radio" name="att" value="no"><span>Regretfully decline<br><small class="th" style="color:inherit">ไม่สะดวกร่วมงาน</small></span></label>
+    <p class="sub rev">If you can join us, please RSVP below.<br><span class="th">หากสะดวกมาร่วมงาน<br>รบกวนตอบรับคำเชิญด้านล่างนะคะ</span></p>
+    <form id="f" class="rev">
+      <label>Your name · ชื่อ<input id="fn" maxlength="120" autocomplete="name" required placeholder="e.g. Ploy Srisuk"></label>
+      <div class="party">
+        <p class="party-hint" id="party-hint">Please include yourself in the guest count.<br><span class="th">กรุณานับรวมตัวคุณด้วยนะคะ</span></p>
+        <div class="party-row">
+          <label for="adults">Adults<span class="th">ผู้ใหญ่</span></label>
+          <div class="counter">
+            <button type="button" aria-label="ลดจำนวนผู้ใหญ่">−</button>
+            <input id="adults" type="number" aria-describedby="party-hint" inputmode="numeric" min="1" value="1" required>
+            <button type="button" aria-label="เพิ่มจำนวนผู้ใหญ่">+</button>
+          </div>
+        </div>
+        <div class="party-row">
+          <label for="children">Children<span class="th">เด็ก</span></label>
+          <div class="counter">
+            <button type="button" aria-label="ลดจำนวนเด็ก">−</button>
+            <input id="children" type="number" aria-describedby="party-hint" inputmode="numeric" min="0" value="0" required>
+            <button type="button" aria-label="เพิ่มจำนวนเด็ก">+</button>
+          </div>
+        </div>
+        <output for="adults children" id="total"></output>
       </div>
-      <label id="gw">Number of guests · จำนวนผู้มาร่วมงาน<select id="fg"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-      <label>Dietary needs or a note · อาหาร/ข้อความถึงบ่าวสาว<textarea id="fm" rows="3" placeholder="Vegetarian, allergies, or a wish for the couple"></textarea></label>
-      <button class="btn solid" type="submit">Confirm your attendance ›</button>
+      <button class="btn solid" type="submit">Confirm · ยืนยันร่วมงาน</button>
+      <p class="note" role="alert" id="rsvp-error" hidden></p>
     </form>
-    <div id="done" hidden></div>
+    <div id="done" class="done" tabindex="-1" hidden>
+      <p class="script" style="font-size:48px">Thank you!</p>
+      <p>We’ve received your RSVP.<br><span class="th">บันทึกคำตอบแล้ว ขอบคุณที่มาร่วมงานกับเรานะคะ</span></p>
+      <p id="receipt" class="note"></p>
+    </div>
   </div>
 </section>
 
@@ -357,20 +383,66 @@ if(!rm)setInterval(petal,900);
 const dog=document.getElementById('dog');
 dog.addEventListener('click',()=>{dog.classList.remove('hop');void dog.offsetWidth;dog.classList.add('hop');for(let i=0;i<6;i++)setTimeout(petal,i*80)});
 
-const f=document.getElementById('f'),done=document.getElementById('done'),gw=document.getElementById('gw');
-f.addEventListener('change',()=>{gw.style.display=f.att.value==='yes'?'':'none'});
-f.addEventListener('submit',e=>{
+const f=document.getElementById('f'),done=document.getElementById('done');
+const adults=document.getElementById('adults'),children=document.getElementById('children');
+function updateParty(){
+  const valid=adults.validity.valid && children.validity.valid;
+  const total=adults.valueAsNumber+children.valueAsNumber;
+  document.getElementById('total').textContent=valid?`Total · รวม ${total} คน`:'กรุณาระบุจำนวนผู้ใหญ่และเด็กเป็นจำนวนเต็ม';
+}
+for(const field of [adults,children]){
+  const [minus,plus]=field.parentElement.querySelectorAll('button');
+  function refresh(){
+    minus.disabled=field.valueAsNumber<=Number(field.min);
+    updateParty();
+  }
+  minus.onclick=()=>{field.stepDown();refresh()};
+  plus.onclick=()=>{field.stepUp();refresh()};
+  field.oninput=refresh;
+  refresh();
+}
+const submitButton=f.querySelector('[type=submit]');
+const errorMessage=document.getElementById('rsvp-error');
+let pending;
+f.addEventListener('submit',async e=>{
   e.preventDefault();
+  if(submitButton.disabled)return;
   const name=document.getElementById('fn').value.trim();
   if(!name){document.getElementById('fn').focus();return}
-  const yes=f.att.value==='yes',g=document.getElementById('fg').value,m=document.getElementById('fm').value.trim();
-  const txt=`RSVP · Ni & Boss Wedding (17 Jan 2027)\nName: ${name}\n${yes?`Attending ✓ · Guests: ${g}`:'Unable to attend'}${m?`\nNote: ${m}`:''}`;
-  done.hidden=false;f.hidden=true;
-  done.innerHTML=`<p class="script" style="font-size:44px;margin:0;line-height:1.1">${yes?'Thank you!':'You will be missed'}</p><p style="margin:6px 0 0">One last step: send this reply to the couple.<br><span class="th">ขั้นตอนสุดท้าย: ส่งข้อความนี้ถึงบ่าวสาว</span></p><pre id="rt"></pre><div class="btns" style="margin-top:0"><a class="btn solid" id="ln" target="_blank" rel="noopener">Send via LINE ›</a><button class="btn" type="button" id="cp">Copy</button></div><p class="note"><button class="btn" type="button" id="ed" style="border:0;min-height:40px">Edit reply</button></p>`;
-  document.getElementById('rt').textContent=txt;
-  document.getElementById('ln').href='https://line.me/R/share?text='+encodeURIComponent(txt);
-  document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copied ✓'}catch(_){ev.target.textContent='Select text to copy'}};
-  document.getElementById('ed').onclick=()=>{done.hidden=true;f.hidden=false};
+  const a=adults.valueAsNumber,c=children.valueAsNumber;
+  const payload={name,adults:a,children:c};
+  // Retry the same request after an uncertain network result.
+  const key=JSON.stringify(payload);
+  if(pending?.key!==key){
+    const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    pending={key,id};
+  }
+  const label=submitButton.textContent;
+  errorMessage.hidden=true;
+  submitButton.textContent='กำลังบันทึก…';
+  const controls=f.querySelectorAll('input,button:not(:disabled)');
+  controls.forEach(el=>el.disabled=true);
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),25000);
+  try{
+    const response=await fetch('/api/rsvp',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...payload,id:pending.id}),signal:controller.signal
+    });
+    if(!response.ok || (await response.json()).ok!==true)throw Error();
+  }catch{
+    errorMessage.textContent='ยังยืนยันการบันทึกไม่ได้ กรุณาลองอีกครั้งในหน้านี้ หรือติดต่อบ่าวสาวโดยตรงค่ะ';
+    errorMessage.hidden=false;
+    return;
+  }finally{
+    clearTimeout(timer);
+    controls.forEach(el=>el.disabled=false);
+    submitButton.textContent=label;
+  }
+  document.getElementById('receipt').textContent=name+' · ผู้ใหญ่ '+a+' คน · เด็ก '+c+' คน · รวม '+(a+c)+' คน';
+  f.hidden=true;
+  done.hidden=false;
+  done.focus();
   if(!rm)for(let i=0;i<14;i++)setTimeout(petal,i*60);
 });
 }
