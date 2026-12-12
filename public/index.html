@@ -59,7 +59,9 @@ h1 .amp{font-size:.6em;color:var(--blush)}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
 .date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(12px,4vw,28px);max-width:520px;width:100%;margin:0 auto;animation:up 1s 2.7s both}
 .date .d{font-size:clamp(56px,13vw,84px);line-height:1;font-style:italic;color:var(--sage-d);padding:4px clamp(14px,4vw,28px);border-inline:1px solid var(--sage)}
-.date .m{text-align:right}.date .y{text-align:left}
+.date .cap{text-align:center;letter-spacing:var(--spacing);text-indent:var(--spacing)}
+.date .m{--spacing:.22em}
+.date .y{--spacing:.55em;font-variant-numeric:lining-nums;font-size:clamp(16px,4.1vw,22px)}
 .date span{font-size:clamp(14px,3.6vw,19px)}
 .day{font-size:15px;margin-bottom:6px;animation:up 1s 2.6s both}
 .venue{margin-top:30px;animation:up 1s 3s both}
