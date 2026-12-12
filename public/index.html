@@ -8,9 +8,11 @@
 <style>
 :root{color-scheme:light;--bg:#fcf8f0;--paper:#fffdf8;--ink:#3d4530;--soft:#6b7257;--sage:#7c8a4e;--sage-d:#5f6c37;--blush:#e9b7a8;--line:#cfd3b8}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:64px}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:hidden;overscroll-behavior-x:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond","Noto Serif Thai",Georgia,serif;overflow-x:clip}
-img{display:block;max-width:100%;mix-blend-mode:multiply}
+img{display:block;max-width:100%}
+.fl,.seal,.hotel img,.sprigs img,.dog{filter:url(#cream-art)}
+#countdown img{filter:url(#paper-art)}
 .th{font-family:"Noto Serif Thai",serif;font-size:.82em;color:var(--soft)}
 .cap{letter-spacing:.32em;text-transform:uppercase;font-weight:500}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--sage)}
@@ -27,6 +29,21 @@ section{position:relative;padding:72px 20px;text-align:center}
 <noscript><link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
+<!-- Tint white illustration backgrounds inside the image layer, including during animations. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="cream-art" color-interpolation-filters="sRGB">
+      <feFlood style="flood-color:var(--bg)"/>
+      <feBlend in2="SourceGraphic" mode="multiply"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="paper-art" color-interpolation-filters="sRGB">
+      <feFlood style="flood-color:var(--paper)"/>
+      <feBlend in2="SourceGraphic" mode="multiply"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+</svg>
 
 <style>
 nav{position:fixed;top:12px;left:50%;transform:translateX(-50%) translateY(-90px);z-index:20;display:flex;gap:2px;background:rgba(255,253,248,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:4px;transition:transform .5s ease;box-shadow:0 6px 24px rgba(80,90,50,.1)}
@@ -86,8 +103,8 @@ h1 .amp{font-size:.6em;color:var(--blush)}
 
 <style>
 #venue{padding-top:20px}
-.hotel{max-width:720px;margin:0 auto;overflow:hidden;mix-blend-mode:multiply}
-.hotel img{width:100%;mix-blend-mode:normal;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.hotel{max-width:720px;margin:0 auto;overflow:hidden}
+.hotel img{width:100%;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
 .hotel.in img{transform:none}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:99px;border:1px solid var(--sage);color:var(--sage-d);text-decoration:none;font:500 14px/1 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;background:transparent;cursor:pointer;transition:background .3s,color .3s,transform .3s}
@@ -147,18 +164,19 @@ h1 .amp{font-size:.6em;color:var(--blush)}
 </section>
 
 <style>
-.sprigs{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);mix-blend-mode:multiply}
-.sprigs img{width:clamp(56px,12vw,96px);mix-blend-mode:normal}
+.sprigs{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px)}
+.sprigs img{width:clamp(56px,12vw,96px)}
 .sprigs img:last-child{transform:scaleX(-1)}
 h2{font-size:clamp(20px,5vw,28px);font-weight:500;margin:0;letter-spacing:.3em;text-transform:uppercase}
 .sub{font-style:italic;margin:4px 0 0;color:var(--soft)}
+#schedule{overflow-x:clip}
 .tline{position:relative;max-width:520px;margin:44px auto 0;text-align:left}
 .tline .track,.tline .fill{position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--line)}
 .tline .fill{width:2px;margin-left:-.5px;background:var(--sage);height:0}
 .ev{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:220px;position:relative}
 .ev img,.ev .tx{opacity:0;transition:opacity .7s .15s,transform .9s .15s cubic-bezier(.2,1.2,.4,1)}
 .ev.on img,.ev.on .tx{opacity:1;transform:none!important}
-.ev img{mix-blend-mode:normal;width:min(170px,100%);justify-self:end;margin-right:30px;transform:translateX(-70px) rotate(-12deg) scale(.75)}
+.ev img{width:min(170px,calc(100% - 30px));justify-self:end;margin-right:30px;transform:translateX(-70px) rotate(-12deg) scale(.75)}
 .ev .tx{padding-left:30px;transform:translateX(60px)}
 .ev:nth-of-type(even) img{order:2;justify-self:start;margin:0 0 0 30px;transform:translateX(70px) rotate(12deg) scale(.75)}
 .ev:nth-of-type(even) .tx{order:1;text-align:right;padding:0 30px 0 0;transform:translateX(-60px)}
