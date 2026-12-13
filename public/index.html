@@ -158,7 +158,7 @@ h1 .amp{font-size:.6em;color:var(--blush)}
       <div><b id="cdM">–</b><span>Minutes</span></div>
       <div><b id="cdS">–</b><span>Seconds</span></div>
     </div>
-    <p class="cd-msg rev" id="cdMsg">until we say “I do” · 17.01.2027, 09:30</p>
+    <p class="cd-msg rev" id="cdMsg">until we say “I do” · 17.01.2027, 09:00</p>
     <img class="bow" src="data:image/webp;base64,UklGRoQDAABXRUJQVlA4IHgDAADQDwCdASpMACgAPlEgjUQjoiGZmc9UOAUEsYBlr+fjWOpwttt7Oij9BR6Ckxx9np4untH67ExdVFNE8fv0l54XYfKjGuMzZbc33/JIw75lPjd3aiV1/qenW509ei5SZG8JpP6CgMv/vo9BqkTpe+F4nzfrfNEtdrXQD8DKnP3w23oe71J0AAAA/v9QcDTdBvsfGD0B8SEQiIelUmr8LC99wJahyz/kchoBz4FwZL7E4QZiriF7c5nAtYAgRLd2rLk/rxVDzNeF0HuFLX1XKT3YG7eus/lPb7VVIR7MSTf6Pqv6Fdy4M0ubl7b7kfu0dF+IlA12jasUx31Y8WivX/b4zQ6rP598O5nqWlc3o5gu8oDNh0yFQUY6HMoVVvSDG4wZegNJzPWVcPFJV/mhNJEheNFGZ8Wf1FYj9M/Cn18qmun+PEQb2HIid7mURWfA5ecoMfkSfrsSh0rDSgpGT9loujslX/CEx/0/cn5dtgjZrz9c2Ku8Q/3KG44VCwuHxVkQdefbNy9mmQ6MmaxqiM+pqOkJmZ91Q/zdj8wFLrBGdrutBeuZM+bI3J/C3HH/5c5jP//ia1HyFEmG41kDn6YbvXeDMMApNM8LvvjhPqP0Jm1KwT8vKB9Le/uPbcijhoaw4ncGnFAhXO5TG0qRPT3hARfuM/aaWnHYXUyKLN9aK9rWvoe9KIQS8mrMl4ffsgaXlpxALiDrxGCcmts4Y7bwI4pxuvrDKJrh2Mwy1Vk+zMlSvmkIzpz8otuiiMsbpQzlJyYIRg+xLFrQJFamq4Gisg7OPTO+5zjcwCUynoSBaTN9p5pTkIxx2wi6Pnd762mhmQX2NOQn6XQLTs5g1zzY4fklAx8BffQZyluwc2Gm4a14vuT9vzkI1MXB3YA2b3PaS2KNQwH6DidPRQb+QEXcfff2jFuQ/Nsp5zKwDD/q45XmG7F57YJElXYjbdTFhs4Da7F3KYjvyoURN1OnZSyDb7seSkhXlpYsJuVSLxd4o0qUkM/ZsokU1fvq6324uMxh3/8vRdaiTT4FYa7U6XL5JoENB/cAQ5KYHmKmWb9xY72C9n1pGwNhccvp5JSRchEKMetUxjh1P9RekgPZ7QDnvMoK8x6nLA//rTaZr+25a1VzXlVqZzvwm9qBw/iYvOie/+JTrqtFLsdcLRsLF7SLCCmnQjOuwAA=" alt="">
   </div>
 </section>
@@ -369,7 +369,7 @@ const nav=document.getElementById('nav');
 const onS=()=>nav.classList.toggle('show',scrollY>innerHeight*.6);
 addEventListener('scroll',onS,{passive:true});onS();
 
-const T=Date.parse('2027-01-17T09:30:00+07:00'),END=Date.parse('2027-01-17T14:00:00+07:00');
+const T=Date.parse('2027-01-17T09:00:00+07:00'),END=Date.parse('2027-01-17T14:00:00+07:00');
 const ids=['cdD','cdH','cdM','cdS'].map(i=>document.getElementById(i)),msg=document.getElementById('cdMsg');
 const pad=n=>String(n).padStart(2,'0');
 function tick(){
